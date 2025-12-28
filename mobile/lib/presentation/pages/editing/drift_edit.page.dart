@@ -104,6 +104,12 @@ class DriftEditImagePage extends ConsumerWidget {
             child: Text("save_to_gallery".tr(), style: TextStyle(color: isEdited ? context.primaryColor : Colors.grey)),
           ),
         ],
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(80.0),
+          child: TextButton(child: const Text("flip"), onPressed: () {
+            ImmichToast.show(durationInSecond: 3, context: context, msg: 'Image Flipped!');
+          }),
+        )
       ),
       backgroundColor: context.scaffoldBackgroundColor,
       body: Center(
