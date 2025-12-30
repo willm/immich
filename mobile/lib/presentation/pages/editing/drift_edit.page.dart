@@ -16,6 +16,8 @@ import 'package:immich_mobile/services/upload.service.dart';
 import 'package:immich_mobile/widgets/common/immich_toast.dart';
 import 'package:logging/logging.dart';
 import 'package:path/path.dart' as p;
+import 'package:openapi/api.dart';
+import 'package:immich_mobile/services/api.service.dart';
 
 /// A stateless widget that provides functionality for editing an image.
 ///
@@ -106,8 +108,13 @@ class DriftEditImagePage extends ConsumerWidget {
         ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(80.0),
-          child: TextButton(child: const Text("flip"), onPressed: () {
-            ImmichToast.show(durationInSecond: 3, context: context, msg: 'Image Flipped!');
+          child: TextButton(child: const Text("flip"), onPressed: () async {
+            var editResult = await ApiService()
+            .assetsApi
+            .editAsset((asset as RemoteAsset).id, EditActionListDto(edits:[
+              AssetEditsDtoEditsInner(parameters:MirrorParameters(axis: MirrorAxis.horizontal), action: EditAction.mirror)
+            ]));
+            ImmichToast.show(durationInSecond: 3, context: context, msg: 'Image Flipped ' + (asset as RemoteAsset).id + '! ' + editResult.toString() );
           }),
         )
       ),
